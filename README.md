@@ -186,6 +186,15 @@ Input is too long. (CONTENT_LENGTH_EXCEEDS_THRESHOLD)
 
 从 [Releases](../../releases) 下载对应平台的安装包，解压后直接运行。
 
+**macOS 用户** — 请根据芯片选择对应版本：
+
+| 芯片 | 下载文件 |
+|------|---------|
+| Apple Silicon（M1/M2/M3/M4） | `KiroProxy-{VERSION}-macos-arm64` |
+| Intel | `KiroProxy-{VERSION}-macos-x86_64` |
+
+不确定芯片型号？点击  →「关于本机」，查看「芯片」或「处理器」字段。
+
 ### 方式二：从源码运行
 
 ```bash

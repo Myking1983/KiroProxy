@@ -185,6 +185,15 @@ The summary cache can be tuned with the following config options (default values
 
 Download the package for your platform from [Releases](../../releases), extract it, and run it directly.
 
+**macOS users** — choose the binary that matches your chip:
+
+| Chip | File to download |
+|------|-----------------|
+| Apple Silicon (M1/M2/M3/M4) | `KiroProxy-{VERSION}-macos-arm64` |
+| Intel | `KiroProxy-{VERSION}-macos-x86_64` |
+
+Not sure which chip you have? Click  → **About This Mac** and look for "Chip" or "Processor".
+
 ### Option 2: Run from Source
 
 ```bash
