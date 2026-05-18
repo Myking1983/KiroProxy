@@ -10,6 +10,7 @@ Usage:
 
 import os
 import sys
+import platform
 import shutil
 import subprocess
 from pathlib import Path
@@ -26,6 +27,12 @@ def get_platform():
         return "macos"
     else:
         return "linux"
+
+def get_arch():
+    machine = platform.machine().lower()
+    if machine in ("arm64", "aarch64"):
+        return "arm64"
+    return "x86_64"
 
 def ensure_pyinstaller():
     try:
@@ -141,12 +148,13 @@ def build_app():
         print("[FAIL] Build failed")
         sys.exit(1)
 
-def create_release_package(platform, binary_path):
+def create_release_package(plat, binary_path):
     release_dir = Path("release")
     release_dir.mkdir(exist_ok=True)
-    
-    if platform == "windows":
-        archive_name = f"{APP_NAME}-{VERSION}-Windows"
+    arch = get_arch()
+
+    if plat == "windows":
+        archive_name = f"{APP_NAME}-{VERSION}-windows-{arch}"
         shutil.copy(binary_path, release_dir / f"{APP_NAME}.exe")
         shutil.make_archive(
             str(release_dir / archive_name),
@@ -156,9 +164,9 @@ def create_release_package(platform, binary_path):
         )
         (release_dir / f"{APP_NAME}.exe").unlink()
         print(f"  Release: release/{archive_name}.zip")
-        
-    elif platform == "macos":
-        archive_name = f"{APP_NAME}-{VERSION}-macOS"
+
+    elif plat == "macos":
+        archive_name = f"{APP_NAME}-{VERSION}-macos-{arch}"
         shutil.copy(binary_path, release_dir / APP_NAME)
         os.chmod(release_dir / APP_NAME, 0o755)
         shutil.make_archive(
@@ -169,9 +177,9 @@ def create_release_package(platform, binary_path):
         )
         (release_dir / APP_NAME).unlink()
         print(f"  Release: release/{archive_name}.zip")
-        
+
     else:
-        archive_name = f"{APP_NAME}-{VERSION}-Linux"
+        archive_name = f"{APP_NAME}-{VERSION}-linux-{arch}"
         shutil.copy(binary_path, release_dir / APP_NAME)
         os.chmod(release_dir / APP_NAME, 0o755)
         shutil.make_archive(
